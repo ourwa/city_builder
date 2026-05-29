@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Builder – Kodespill</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+
+
+<div class="container">
+  <header>
+    <div class="logo">// Programmeringsspill</div>
+    <h1>CITY <span>BUILDER</span></h1>
+    <div class="subtitle">Hybrid kortspill & digital løsning</div>
+  </header>
+
+  <!-- SCORE -->
+  <div class="score-bar">
+    <div class="score-item">
+      <div class="score-num green" id="scoreGreen">0/10</div>
+      <div class="score-label">🟢 Grunnmur</div>
+    </div>
+    <div class="score-divider"></div>
+    <div class="score-item">
+      <div class="score-num yellow" id="scoreYellow">0/10</div>
+      <div class="score-label">🟡 Campus</div>
+    </div>
+    <div class="score-divider"></div>
+    <div class="score-item">
+      <div class="score-num red" id="scoreRed">0/10</div>
+      <div class="score-label">🔴 Silicon Valley</div>
+    </div>
+    <div class="score-divider"></div>
+    <div class="score-item">
+      <div class="score-num" id="scoreHint">0</div>
+      <div class="score-label">⚠️ Hint brukt</div>
+    </div>
+  </div>
+
+  <!-- ID INPUT -->
+  <div class="id-section">
+    <div class="id-label">Skriv inn kortets ID-nummer</div>
+    <div class="id-input-wrap">
+      <input type="text" id="cardIdInput" placeholder="f.eks. G1" maxlength="3">
+      <button class="btn-primary" onclick="lookupCard()">→</button>
+    </div>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <!-- ZONE TABS -->
+  <div class="zone-bar">
+    <button class="zone-btn active-green" onclick="showZone('G')">🟢 Grunnmur</button>
+    <button class="zone-btn" onclick="showZone('C')">🟡 Campus</button>
+    <button class="zone-btn" onclick="showZone('S')">🔴 Silicon Valley</button>
+  </div>
+
+  <div class="section-title" id="zoneTitle">Grunnmur — Grunnleggende konsepter</div>
+
+  <!-- CARDS GRID -->
+  <div class="cards-grid" id="cardsGrid"></div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-zone" id="modalZone"></div>
+    <div class="modal-id" id="modalId"></div>
+    <div class="modal-topic" id="modalTopic"></div>
+
+    <div id="codeSection"></div>
+
+    <div class="question-label">OPPGAVE</div>
+    <div class="question-text" id="modalQuestion"></div>
+
+    <div id="optionsSection"></div>
+    <div id="textAnswerSection"></div>
+
+    <div class="hint-section">
+      <button class="hint-btn" onclick="showHint()">💡 Hint (mister neste tur)</button>
+      <div class="hint-box" id="hintBox"></div>
+      <div class="hint-warning" id="hintWarning"></div>
+    </div>
+
+    <div class="penalty-notice" id="penaltyNotice">⚠️ DU HAR BRUKT HINT — MISTER NESTE TUR</div>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-title" id="resultTitle"></div>
+      <div id="resultText"></div>
+      <div class="fagstoff" id="fagstoffBox">
+        <div class="fagstoff-label">📚 Fagstoff</div>
+        <div class="fagstoff-text" id="fagstoffText"></div>
+      </div>
+    </div>
+
+    <div class="building-reward" id="buildingReward">
+      <div class="building-icon" id="buildingIcon"></div>
+      <div class="building-name" id="buildingName"></div>
+      <div class="building-instruction" id="buildingInstruction"></div>
+    </div>
+
+    <button class="pass-btn" id="passBtn" onclick="passCard()">↩ Send kortet videre til neste person</button>
+  </div>
+</div>
+
+
+</body>
+</html>

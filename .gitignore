@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Node modules (if you later add packages)
+node_modules/
+
+# Build output
+dist/
+build/
